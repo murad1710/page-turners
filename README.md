@@ -32,7 +32,7 @@ The original dataset contains information about approximately 10,000 books and a
 
 Dataset source: https://github.com/zygmuntz/goodbooks-10k
 
-The CSV files should be placed in the `data/raw/` folder.
+After downloading the dataset, place the CSV files inside the `data/raw/` folder.
 
 ## Technologies and Libraries
 
@@ -78,21 +78,27 @@ page-turners/
 ## How to Run the Project
 
 1. Clone or download the project repository.
-2. Place the dataset CSV files inside `data/raw/`.
-3. Create a virtual environment:
+2. Create the required data folder if it does not exist:
+
+```bash
+mkdir data\raw
+```
+
+3. Download the dataset and place the four CSV files inside `data/raw/`.
+4. Create a virtual environment:
 
 ```bash
 py -3.13 -m venv .venv
 ```
 
-4. Install the required libraries:
+5. Install the required libraries:
 
 ```bash
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-5. Open `notebooks/final_project.ipynb` in Jupyter Notebook or VS Code.
-6. Run the notebook cells from top to bottom.
+6. Open `notebooks/final_project.ipynb` in Jupyter Notebook or VS Code.
+7. Run the notebook cells from top to bottom.
 
 ## Run Tests
 
@@ -107,14 +113,16 @@ To run the project tests, use:
 - The Hunger Games is the most popular book in the dataset.
 - Popularity and average rating have a very weak positive relationship.
 - Bill Watterson has the highest average rating among authors with at least five books.
-- Fantasy has the highest average rating among the selected tags.
-- Publication year does not show a clear relationship with average ratings.
+- Fantasy has the highest average rating among the selected tags, although differences between tags are small.
+- Publication year shows a very weak relationship with average ratings.
 - Reader disagreement differs considerably between books.
 
 ## Limitations
 
 - The analysis is limited to the Goodbooks-10k dataset.
 - Some book information contains missing values.
-- Goodreads tags do not represent a complete genre classification.
-- Multiple authors listed together are treated as one author group.
+- Goodreads tags do not represent a complete or exclusive genre classification. Some tags overlap, and differences in average ratings are small.
+- For books with multiple authors, only the first listed author is considered in the author analysis.
 - Some analyses use minimum book-count or rating-count thresholds.
+- The average ratings and rating counts in `books.csv` represent Goodreads aggregate statistics, while reader disagreement is calculated from the ratings available in `ratings.csv`. Therefore, these analyses are based on different data sources and may not represent exactly the same group of readers.
+- The publication
