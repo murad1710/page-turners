@@ -4,7 +4,14 @@ import matplotlib.pyplot as plt
 
 def plot_popular_books(top_books):
     """
-    Create a bar chart of the most popular books.
+    Create a horizontal bar chart of the most popular books.
+
+    Parameters:
+        top_books (DataFrame): Dataset containing book titles
+        and their ratings counts.
+
+    Returns:
+        None: Displays a bar chart.
     """
 
     plt.figure(figsize=(10, 6))
@@ -22,20 +29,33 @@ def plot_popular_books(top_books):
     plt.tight_layout()
     plt.show()
 
+
+
 def plot_popularity_rating(books):
     """
-    Show the relationship between popularity and average rating.
+    Create a scatter plot showing the relationship between
+    book popularity and average rating.
+
+    Parameters:
+        books (DataFrame): Dataset containing ratings counts
+        and average ratings for books.
+
+    Returns:
+        None: Displays a scatter plot.
     """
 
     plt.figure(figsize=(8, 5))
 
     plt.scatter(
         books["ratings_count"],
-        books["average_rating"]
+        books["average_rating"],
+        alpha=0.3
     )
 
-    plt.xlabel("Number of Ratings")
+    plt.xscale("log")
+    plt.xlabel("Number of Ratings (log scale)")
     plt.ylabel("Average Rating")
     plt.title("Popularity and Average Rating")
 
+    plt.tight_layout()
     plt.show()

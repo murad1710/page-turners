@@ -5,7 +5,15 @@ from pathlib import Path
 
 def load_data():
     """
-    Load the project datasets from the raw data folder.
+    Load all required datasets from the data/raw folder.
+
+    Returns:
+        tuple: Four DataFrames containing books, ratings,
+        book tags and tags data.
+
+    Raises:
+        FileNotFoundError: If one or more required files
+        are missing from the raw data folder.
     """
 
     project_folder = Path(__file__).resolve().parent.parent
