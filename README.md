@@ -41,6 +41,7 @@ The project uses:
 - Python
 - Pandas
 - NumPy
+- SciPy
 - Matplotlib
 - Seaborn
 - Jupyter Notebook
